@@ -1980,12 +1980,16 @@
                 <tr>
                     <th>Response to:</th>
                     <td>
-                        TODO
+                        Nothing, this is client initiated. The user pressing the vote yes or no bind
+                        which by default is bound to f3 and f4 keys. Or running the <code>vote yes</code> / <code>vote no</code>
+                        console command.
                     </td>
                 </tr>
                 <tr>
                     <th>Expected response:</th>
-                    <td>TODO</td>
+                    <td>
+                        <a href="#NETMSGTYPE_SV_VOTESTATUS">NETMSGTYPE_SV_VOTESTATUS</a>
+                    </td>
                 </tr>
                 <tr>
                     <th>Flags:</th>
@@ -1999,12 +2003,29 @@
                     <th>Note</th>
                 </tr>
                 <tr>
-                    <td id="NETMSGTYPE_CL_VOTE_todo"><a href="#NETMSGTYPE_CL_VOTE_todo">TODO</a></td>
-                    <td><a href="fundamentals.html#string_packing">String</a></td>
+                    <td id="NETMSGTYPE_CL_VOTE_vote"><a href="#NETMSGTYPE_CL_VOTE_vote">Vote</a></td>
                     <td><a href="fundamentals.html#int_packing">Int</a></td>
-                    <td>TODO</td>
+                    <td>
+                        The value can be one of those
+                        <ul>
+                            <li> 1 - yes</li>
+                            <li>-1 - no</li>
+                        </ul>
+                    </td>
                 </tr>
             </table>
+            Technically any positive value is yes and any negative value is no.
+            The client sends 1 and -1 so those are the established values by the reference implementation.
+            But the server just checks greater or less than zero so custom clients could still vote yes and
+            no with values higher than 1 and lower than -1.
+            <pre class="code-snippet">
+                <code>
+    if(ActVote &gt; 0)
+        Yes++;
+    else if(ActVote &lt; 0)
+        No++;
+                </code>
+            </pre>
             <hr>
             <h2 id="NETMSGTYPE_CL_CALLVOTE"><a href="#NETMSGTYPE_CL_CALLVOTE">NETMSGTYPE_CL_CALLVOTE</a></h2>
             <table>
